@@ -222,3 +222,38 @@
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@media (max-width: 768px) {
+  .canvasWrap {
+    height: 360px;
+    min-height: 360px;
+  }
+  .toolbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .routeSelector {
+    padding: 4px 8px;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .routeLabel {
+    display: none;
+  }
+  .routePill {
+    padding: 4px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .legend {
+    bottom: 8px;
+    left: 8px;
+    padding: 4px 10px;
+    gap: 10px;
+    font-size: 10px;
+  }
+}

@@ -79,8 +79,24 @@
 }
 
 @media (max-width: 768px) {
-  .body {
+  .shellWrapper,
+  .shell {
     flex-direction: column;
-    overflow-y: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .body {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    overflow-y: visible;
+  }
+  .main {
+    overflow-y: visible;
   }
 }

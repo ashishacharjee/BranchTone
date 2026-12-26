@@ -97,12 +97,11 @@ export function Topbar() {
     setValidationSuccessMsg(null);
     try {
       const run = await createValidationRun(activeProjectId, {
-        simulation: undefined as unknown as any,
         cues: [],
         passages: [],
       });
       setActiveValidationRun(run.run_id);
-      setValidationSuccessMsg(`Validation Suite Completed: ${run.total_findings} finding(s) detected across ${run.rule_counts['RULE_REVEAL_PROTECTION'] || 0} rules.`);
+      setValidationSuccessMsg(`Validation Suite Completed: ${String(run.total_findings)} finding(s) detected across ${String(run.rule_counts['RULE_REVEAL_PROTECTION'] ?? 0)} rules.`);
       playAuditionTone(587.33, 0.2);
     } catch (err: unknown) {
       setValidationSuccessMsg(err instanceof Error ? err.message : 'Validation run failed');
@@ -200,13 +199,13 @@ export function Topbar() {
       <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
         <button
           type="button"
-          className={styles.crumbLink}
+          className={[styles.crumbLink, styles.crumbRoot].join(' ')}
           onClick={() => navigate('/overview')}
           title="Go to Projects Overview"
         >
           Projects
         </button>
-        <ChevronRight size={12} aria-hidden="true" className={styles.crumbSep} />
+        <ChevronRight size={12} aria-hidden="true" className={[styles.crumbSep, styles.crumbRoot].join(' ')} />
         <button
           type="button"
           className={styles.crumbLink}
@@ -412,6 +411,7 @@ export function Topbar() {
         className={[styles.musicGlassBtn, isPlayingAudition ? styles.musicGlassBtnActive : ''].join(' ')}
         onClick={handleAuditionToggle}
         disabled={isPlayingAudition}
+        aria-label={isPlayingAudition ? 'Auditioning...' : 'Audition Sound'}
         title="Audition synthesized route traversal & defect alert (Hotkey: Space)"
       >
         <div
@@ -547,7 +547,7 @@ export function Topbar() {
                 type="button"
                 className={styles.modalPrimaryBtn}
                 style={{ background: '#10B981', color: '#04100B' }}
-                onClick={handleExecuteValidation}
+                onClick={() => void handleExecuteValidation()}
                 disabled={isValidating}
               >
                 {isValidating ? (

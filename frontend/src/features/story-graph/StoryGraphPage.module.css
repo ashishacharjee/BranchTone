@@ -21,3 +21,18 @@
   position: relative;
   overflow: hidden;
 }
+
+@media (max-width: 768px) {
+  .container {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+  .workspaceBody {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .graphArea {
+    min-height: 340px;
+  }
+}

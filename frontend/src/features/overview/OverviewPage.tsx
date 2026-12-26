@@ -141,13 +141,12 @@ export function OverviewPage() {
     setIsRunningQa(true);
     try {
       const run = await createValidationRun(activeProjectId, {
-        simulation: undefined as unknown as any,
         cues: [],
         passages: [],
       });
       setActiveValidationRun(run.run_id);
       playAuditionTone(587.33, 0.2);
-      setToastMessage(`✓ QA Engine executed: ${run.total_findings} finding(s) verified & saved to SQLite.`);
+      setToastMessage(`✓ QA Engine executed: ${String(run.total_findings)} finding(s) verified & saved to SQLite.`);
       setShowToast(true);
     } catch (e: unknown) {
       setToastMessage(e instanceof Error ? e.message : 'QA Run failed');
@@ -297,7 +296,7 @@ export function OverviewPage() {
                   type="button"
                   className={styles.talkBtn}
                   style={{ background: '#10B981', color: '#04100B', borderColor: '#059669' }}
-                  onClick={handleRunFullQa}
+                  onClick={() => void handleRunFullQa()}
                   disabled={isRunningQa}
                   title="Execute the deterministic validation engine on the backend"
                   aria-label="Run QA validation engine"
@@ -431,8 +430,8 @@ export function OverviewPage() {
                   key={i}
                   className={styles.eqBar}
                   style={{
-                    height: `${10 + ((i * 7) % 18)}px`,
-                    animationDelay: `${i * 0.08}s`,
+                    height: `${String(10 + ((i * 7) % 18))}px`,
+                    animationDelay: `${String(i * 0.08)}s`,
                   }}
                 />
               ))}
@@ -453,7 +452,7 @@ export function OverviewPage() {
             </div>
 
             <div className={styles.numberArea}>
-              <PixelMatrixNumber value="14" label="Intensity Level" color="#FFFFFF" />
+              <PixelMatrixNumber value="4/5" label="Intensity Level" color="#FFFFFF" />
               <div className={styles.numberSubtext}>
                 <strong>Intensity: 4/5 (Suspense)</strong>
                 <br />
@@ -467,8 +466,8 @@ export function OverviewPage() {
                   key={i}
                   className={styles.eqBar}
                   style={{
-                    height: `${12 + ((i * 9) % 16)}px`,
-                    animationDelay: `${i * 0.06}s`,
+                    height: `${String(12 + ((i * 9) % 16))}px`,
+                    animationDelay: `${String(i * 0.06)}s`,
                   }}
                 />
               ))}
@@ -664,26 +663,28 @@ export function OverviewPage() {
                 </div>
               )}
 
-              {/* Scrubber vertical line synced with slider position */}
-              <div
-                className={styles.scrubberLine}
-                style={{ left: `${scrubberProgress}%` }}
-                aria-hidden="true"
-              >
-                <span className={styles.scrubberThumb} />
-              </div>
+              {/* Scrubber Ruler & Route Tracks Viewport */}
+              <div className={styles.tracksViewport}>
+                {/* Scrubber vertical line synced cleanly inside tracks viewport */}
+                <div
+                  className={styles.scrubberLine}
+                  style={{ left: `${String(scrubberProgress)}%` }}
+                  aria-hidden="true"
+                >
+                  <span className={styles.scrubberThumb} />
+                </div>
 
-              {/* Top Ruler Markers */}
-              <div className={styles.timelineRuler}>
-                <span className={styles.timeMarker}>09:00 (Scene 1)</span>
-                <span className={styles.timeMarker}>11:00 (Choice 1)</span>
-                <span className={styles.timeMarker}>13:00 (Vent Entry)</span>
-                <span className={styles.timeMarker}>15:00 (Vault Confrontation)</span>
-                <span className={styles.timeMarker}>17:00 (Finale)</span>
-              </div>
+                {/* Top Ruler Markers */}
+                <div className={styles.timelineRuler}>
+                  <span className={styles.timeMarker}>09:00 (Scene 1)</span>
+                  <span className={styles.timeMarker}>11:00 (Choice 1)</span>
+                  <span className={styles.timeMarker}>13:00 (Vent Entry)</span>
+                  <span className={styles.timeMarker}>15:00 (Vault Confrontation)</span>
+                  <span className={styles.timeMarker}>17:00 (Finale)</span>
+                </div>
 
-              {/* Route Tracks */}
-              <div className={styles.routeTracksContainer}>
+                {/* Route Tracks */}
+                <div className={styles.routeTracksContainer}>
                 {/* Route A Track */}
                 <div className={styles.routeTrackRow}>
                   <button
@@ -802,6 +803,7 @@ export function OverviewPage() {
                     </button>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>

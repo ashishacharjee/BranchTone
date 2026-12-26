@@ -56,6 +56,14 @@ export const router = createBrowserRouter(
           path: 'reports',
           element: <ReportsPage />,
         },
+        {
+          path: 'react',
+          element: <OverviewPage />,
+        },
+        {
+          path: 'app.html',
+          element: <OverviewPage />,
+        },
       ],
     },
   ],

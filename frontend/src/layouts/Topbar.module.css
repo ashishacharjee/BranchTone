@@ -3,9 +3,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: var(--bt-topbar-height);
-  padding: 0 24px;
+  gap: 5px;
+  min-height: var(--bt-topbar-height);
+  height: auto;
+  padding: 5px 10px;
   background: var(--bt-bg-elevated);
   border-bottom: 1px solid var(--bt-border);
   flex-shrink: 0;
@@ -15,7 +16,7 @@
 .topbarLeft {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
 }
 
 .breadcrumb {
@@ -23,6 +24,7 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .crumbLink {
@@ -52,7 +54,9 @@
 .meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .versionChip {
@@ -93,7 +97,9 @@
 .searchWrap,
 .searchContainer {
   position: relative;
-  width: 220px;
+  width: clamp(92px, 8vw, 156px);
+  min-width: 84px;
+  flex-shrink: 1;
 }
 
 .searchIcon {
@@ -144,15 +150,17 @@
 .runValidationBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 4px;
+  padding: 5px 9px;
   border-radius: 6px;
   background: var(--bt-accent);
   color: #04100B;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.12s ease, transform var(--bt-transition-fast), box-shadow var(--bt-transition-fast);
 }
 
@@ -172,15 +180,17 @@
 .judgeTourBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 4px;
+  padding: 5px 7px;
   border-radius: 6px;
   background: var(--bt-surface);
   color: var(--bt-text);
   border: 1px solid var(--bt-border);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.12s ease, border-color 0.12s ease, transform var(--bt-transition-fast);
 }
 
@@ -197,15 +207,17 @@
 .adaptionBadgeBtn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 4px;
+  padding: 5px 7px;
   border-radius: 6px;
   background: var(--bt-surface);
   color: var(--bt-text-secondary);
   border: 1px solid var(--bt-border);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.12s ease, border-color 0.12s ease, transform var(--bt-transition-fast);
 }
 
@@ -224,15 +236,17 @@
 .shortcutBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
+  gap: 4px;
+  padding: 5px 7px;
   border-radius: 6px;
   background: var(--bt-surface);
   border: 1px solid var(--bt-border);
   color: var(--bt-text-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.12s ease, color 0.12s ease, transform var(--bt-transition-fast);
 }
 
@@ -251,15 +265,17 @@
 .musicGlassBtn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 5px 7px;
   border-radius: 6px;
   background: var(--bt-surface);
   border: 1px solid var(--bt-border);
   color: var(--bt-text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.12s ease, border-color 0.12s ease, transform var(--bt-transition-fast);
 }
 
@@ -493,19 +509,64 @@
   background: var(--bt-surface-3);
 }
 
-@media (max-width: 768px) {
-  .topbar {
-    padding: 6px 10px;
-    gap: 8px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .breadcrumb,
-  .searchContainer {
+@media (max-width: 1580px) {
+  .spacer,
+  .saveState,
+  .historyBtns,
+  .crumbRoot,
+  .shortcutBtn span,
+  .musicGlassBtn > span {
     display: none;
   }
-  .actions {
-    margin-left: auto;
+  .adaptionBadgeBtn,
+  .judgeTourBtn,
+  .musicGlassBtn,
+  .shortcutBtn,
+  .runValidation {
+    padding: 4px 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .breadcrumb {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-wrap: nowrap;
+    padding: 6px 10px;
     gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .topbar::-webkit-scrollbar {
+    display: none;
+  }
+  .breadcrumb,
+  .meta,
+  .spacer,
+  .searchWrap,
+  .searchContainer,
+  .historyBtns {
+    display: none;
+  }
+  .adaptionBadgeBtn,
+  .judgeTourBtn,
+  .musicGlassBtn,
+  .shortcutBtn,
+  .runValidation {
+    min-height: 40px;
+    padding: 6px 10px;
   }
 }

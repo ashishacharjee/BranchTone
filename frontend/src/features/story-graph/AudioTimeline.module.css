@@ -351,7 +351,6 @@
   background: var(--bt-error, #F04F75);
   border: 1.5px solid #EDF3F0;
   box-shadow: 0 0 10px rgba(240, 79, 117, 0.7);
-  animation: pulse 2.5s infinite;
 }
 
 @keyframes pulse {
@@ -387,4 +386,25 @@
   height: 11px;
   background: var(--bt-accent, #29C98A);
   clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    height: auto;
+    min-height: 168px;
+  }
+  .transportBar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .transportBtn {
+    width: 38px;
+    height: 38px;
+  }
+  .playBtn {
+    width: 42px;
+    height: 42px;
+  }
 }

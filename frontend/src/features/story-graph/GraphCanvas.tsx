@@ -25,7 +25,7 @@ const nodeTypes = {
 };
 
 // Fixed layout coordinates directly reproducing references/branchtone-master-ui.png topology
-const NODE_COORDINATES: Record<string, { x: number; y: number }> = {
+const NODE_COORDINATES: Partial<Record<string, { x: number; y: number }>> = {
   'P-001': { x: 30, y: 155 },
   'P-002': { x: 285, y: 55 },
   'P-003': { x: 285, y: 255 },
@@ -52,7 +52,7 @@ export function GraphCanvas({
   const [rfInstance, setRfInstance] = useState<ReactFlowInstance | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
-  const [customPositions, setCustomPositions] = useState<Record<string, { x: number; y: number }>>({});
+  const [customPositions, setCustomPositions] = useState<Partial<Record<string, { x: number; y: number }>>>({});
   const canvasRef = useRef<HTMLDivElement>(null);
 
   const activeRoute = getRoute(currentRouteId);
@@ -63,7 +63,7 @@ export function GraphCanvas({
 
   const handleZoomFit = useCallback(() => {
     if (rfInstance) {
-      rfInstance.fitView({ padding: 0.15, duration: 300 });
+      void rfInstance.fitView({ padding: 0.15, duration: 300 });
       setToastMessage('Reset zoom to fit');
       setTimeout(() => setToastMessage(null), 1500);
     }
@@ -71,9 +71,9 @@ export function GraphCanvas({
 
   const handleToggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
-      canvasRef.current?.requestFullscreen?.();
+      void canvasRef.current?.requestFullscreen();
     } else {
-      document.exitFullscreen?.();
+      void document.exitFullscreen();
     }
   }, []);
 
@@ -98,10 +98,12 @@ export function GraphCanvas({
   // Generate React Flow nodes from fixtures or loaded story IR
   const flowNodes: Node[] = useMemo(() => {
     return passages.map((passage, index) => {
-      const coords = customPositions[passage.passage_id] ?? NODE_COORDINATES[passage.passage_id] ?? {
-        x: 40 + (index % 3) * 260,
-        y: 60 + Math.floor(index / 3) * 160,
-      };
+      const coords =
+        customPositions[passage.passage_id] ??
+        NODE_COORDINATES[passage.passage_id] ?? {
+          x: 40 + (index % 3) * 260,
+          y: 60 + Math.floor(index / 3) * 160,
+        };
       const isSelected = passage.passage_id === selectedPassageId;
       const isOnActiveRoute = loadedStoryIR ? true : activePassageIds.has(passage.passage_id);
 
@@ -128,20 +130,18 @@ export function GraphCanvas({
       let strokeColor = 'rgba(176, 198, 193, 0.2)';
       let strokeWidth = 1.5;
       let strokeDasharray: string | undefined = undefined;
-      let animated = false;
 
       if (isOnActiveRoute) {
         if (isAirVentIssueEdge) {
-          // Red stroke for Lobby -> Air Vent cue activation issue on Route B (NOT a structural error)
+          // Red dashed stroke for Lobby -> Air Vent cue activation issue on Route B (NOT a structural error)
           strokeColor = '#F04F75';
           strokeWidth = 2.2;
-          animated = true;
+          strokeDasharray = '6 4';
         } else {
-          // Emerald stroke for valid route transitions
+          // Emerald dashed stroke for valid route transitions
           strokeColor = '#29C98A';
           strokeWidth = 2;
           strokeDasharray = '5 5';
-          animated = true;
         }
       }
 
@@ -150,17 +150,12 @@ export function GraphCanvas({
         source: e.source_passage_id,
         target: e.target_passage_id,
         type: 'default', // Smooth bezier curve
-        animated,
+        animated: false,
         style: {
           stroke: strokeColor,
           strokeWidth,
           strokeDasharray,
-          filter: isOnActiveRoute
-            ? isAirVentIssueEdge
-              ? 'drop-shadow(0 0 8px rgba(240, 79, 117, 0.65))'
-              : 'drop-shadow(0 0 8px rgba(3, 195, 123, 0.5))'
-            : undefined,
-          transition: 'stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease',
+          transition: 'stroke 0.2s ease, stroke-width 0.2s ease',
         },
       };
     });
@@ -267,7 +262,7 @@ export function GraphCanvas({
           <button
             type="button"
             className={styles.actionBtn}
-            onClick={handleShareGraph}
+            onClick={() => void handleShareGraph()}
             title="Copy deep-link URL to clipboard"
             aria-label="Share graph"
           >

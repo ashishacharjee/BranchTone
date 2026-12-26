@@ -10,35 +10,50 @@ export function AppleBackground() {
   const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let targetX = window.innerWidth / 2;
     let targetY = window.innerHeight / 3;
     let currentX = targetX;
     let currentY = targetY;
 
-    function handlePointerMove(e: PointerEvent) {
-      targetX = e.clientX;
-      targetY = e.clientY;
-    }
-
     function updateSpotlight() {
-      currentX += (targetX - currentX) * 0.06;
-      currentY += (targetY - currentY) * 0.06;
+      animationFrameId = 0;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      currentX += dx * 0.14;
+      currentY += dy * 0.14;
 
       if (spotlightRef.current) {
         spotlightRef.current.style.setProperty('--spotlight-x', `${currentX.toFixed(1)}px`);
         spotlightRef.current.style.setProperty('--spotlight-y', `${currentY.toFixed(1)}px`);
       }
 
-      animationFrameId = requestAnimationFrame(updateSpotlight);
+      if (!document.hidden && (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35)) {
+        animationFrameId = requestAnimationFrame(updateSpotlight);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+      }
+    }
+
+    function handlePointerMove(e: PointerEvent) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!animationFrameId && !document.hidden) {
+        animationFrameId = requestAnimationFrame(updateSpotlight);
+      }
+    }
+
+    if (spotlightRef.current) {
+      spotlightRef.current.style.setProperty('--spotlight-x', `${currentX.toFixed(1)}px`);
+      spotlightRef.current.style.setProperty('--spotlight-y', `${currentY.toFixed(1)}px`);
     }
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    animationFrameId = requestAnimationFrame(updateSpotlight);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

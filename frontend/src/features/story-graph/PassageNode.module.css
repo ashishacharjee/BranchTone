@@ -197,6 +197,76 @@
   font-family: var(--bt-font-mono, monospace);
 }
 
+.handle {
+  background: var(--bt-surface-3, #202B2D) !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 2px solid var(--bt-border-strong, rgba(176, 198, 193, 0.28)) !important;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--bt-font-mono, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--bt-error, #F04F75);
+  color: #FFFFFF;
+  border: 2px solid var(--bt-bg, #0B1011);
+  box-shadow: 0 2px 8px rgba(240, 79, 117, 0.45);
+  z-index: 4;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--bt-text-secondary, #AAB8B3);
+}
+
+.intensityDotted {
+  font-family: var(--bt-font-mono, monospace);
+  font-weight: 600;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.statusDotIssue {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bt-error, #F04F75);
+}
+
+.statusDotValid {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bt-accent, #29C98A);
+}
+
+.statusTextIssue {
+  color: var(--bt-error-soft, #F58AA1);
+}
+
+.statusTextValid {
+  color: var(--bt-accent, #29C98A);
+}
+
 .targetHandle, .sourceHandle {
   background: var(--bt-surface-3, #202B2D) !important;
   width: 8px !important;

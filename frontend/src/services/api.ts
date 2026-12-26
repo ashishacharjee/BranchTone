@@ -7,6 +7,14 @@
  *   - Domain logic (parsing, validation) lives in the backend only.
  */
 import { z } from 'zod';
+import {
+  createValidationRunStatic,
+  getAudioAssetsStatic,
+  getReportJsonStatic,
+  parseTweeStatic,
+  simulateRoutesStatic,
+  updateFindingStatusStatic,
+} from './staticFallback';
 import type {
   AudioAsset,
   AudioCue,
@@ -52,6 +60,10 @@ async function request<T>(
   });
 
   if (!response.ok) {
+    const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+    if (response.status === 404 && !contentType.includes('application/json')) {
+      throw new ApiError(404, 'STATIC_HOST_UNSERVED', 'Backend API is not mounted on this static origin.');
+    }
     let code = `HTTP_${response.status.toString()}`;
     let message = response.statusText;
     try {
@@ -112,10 +124,17 @@ export async function importStory(
   projectId: string,
   payload: ImportStoryPayload,
 ): Promise<CanonicalStoryIRResponse> {
-  return request<CanonicalStoryIRResponse>(`/projects/${encodeURIComponent(projectId)}/imports`, {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  try {
+    return await request<CanonicalStoryIRResponse>(`/projects/${encodeURIComponent(projectId)}/imports`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return parseTweeStatic(projectId, payload);
+    }
+    throw err;
+  }
 }
 
 // ── BFS Route Simulation ─────────────────────────────────────────────────────
@@ -136,10 +155,17 @@ export async function simulateRoutes(
   projectId: string,
   params?: SimulationBudgetParams,
 ): Promise<SimulationRun> {
-  return request<SimulationRun>(`/projects/${encodeURIComponent(projectId)}/simulate`, {
-    method: 'POST',
-    body: JSON.stringify(params ?? {}),
-  });
+  try {
+    return await request<SimulationRun>(`/projects/${encodeURIComponent(projectId)}/simulate`, {
+      method: 'POST',
+      body: JSON.stringify(params ?? {}),
+    });
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return simulateRoutesStatic(projectId, params);
+    }
+    throw err;
+  }
 }
 
 // ── Audio Asset Ingestion & Waveforms ────────────────────────────────────────
@@ -164,7 +190,14 @@ export async function uploadAudioAsset(
 }
 
 export async function fetchAudioAssets(projectId: string): Promise<AudioAsset[]> {
-  return request<AudioAsset[]>(`/projects/${encodeURIComponent(projectId)}/assets`);
+  try {
+    return await request<AudioAsset[]>(`/projects/${encodeURIComponent(projectId)}/assets`);
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return getAudioAssetsStatic();
+    }
+    throw err;
+  }
 }
 
 export async function fetchWaveform(
@@ -185,16 +218,23 @@ export function getAssetStreamUrl(projectId: string, assetId: string): string {
 export async function createValidationRun(
   projectId: string,
   payload: {
-    simulation: SimulationRun;
+    simulation?: SimulationRun;
     cues: AudioCue[];
     passages: Passage[];
     annotations?: NarrativeAnnotation[];
   },
 ): Promise<ValidationRun> {
-  return request<ValidationRun>(`/projects/${encodeURIComponent(projectId)}/validation-runs`, {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  try {
+    return await request<ValidationRun>(`/projects/${encodeURIComponent(projectId)}/validation-runs`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return createValidationRunStatic(projectId);
+    }
+    throw err;
+  }
 }
 
 export async function fetchValidationRun(
@@ -211,13 +251,20 @@ export async function updateFindingStatus(
   findingId: string,
   status: FindingStatus,
 ): Promise<Finding> {
-  return request<Finding>(
-    `/projects/${encodeURIComponent(projectId)}/findings/${encodeURIComponent(findingId)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify({ status }),
-    },
-  );
+  try {
+    return await request<Finding>(
+      `/projects/${encodeURIComponent(projectId)}/findings/${encodeURIComponent(findingId)}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      },
+    );
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return updateFindingStatusStatic(findingId, status);
+    }
+    throw err;
+  }
 }
 
 // ── Reports ──────────────────────────────────────────────────────────────────
@@ -226,9 +273,16 @@ export async function fetchReportJson(
   projectId: string,
   runId: string,
 ): Promise<Record<string, unknown>> {
-  return request<Record<string, unknown>>(
-    `/projects/${encodeURIComponent(projectId)}/reports/${encodeURIComponent(runId)}.json`,
-  );
+  try {
+    return await request<Record<string, unknown>>(
+      `/projects/${encodeURIComponent(projectId)}/reports/${encodeURIComponent(runId)}.json`,
+    );
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'STATIC_HOST_UNSERVED') {
+      return getReportJsonStatic();
+    }
+    throw err;
+  }
 }
 
 export async function fetchReportMarkdown(
