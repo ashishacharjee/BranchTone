@@ -188,7 +188,11 @@ export function Sidebar() {
         ))}
       </nav>
 
-      {/* ── Status bar ───────────────────────────────────────────────── */}
+      {/* ── Status bar & Showcase link ─────────────────────────────── */}
+      <a href="/branchtone.html" className={styles.showcaseLink}>
+        <span>Interactive Showcase</span>
+        <span aria-hidden="true">↗</span>
+      </a>
       <div className={styles.statusBar} role="status" aria-live="polite">
         <Activity size={12} aria-hidden="true" className={styles.statusIcon} />
         <span className={styles.statusText}>Ready</span>

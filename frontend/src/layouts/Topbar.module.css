@@ -543,15 +543,10 @@
 
 @media (max-width: 768px) {
   .topbar {
-    flex-wrap: nowrap;
-    padding: 6px 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 8px 10px;
     gap: 6px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .topbar::-webkit-scrollbar {
-    display: none;
   }
   .breadcrumb,
   .meta,
@@ -566,7 +561,8 @@
   .musicGlassBtn,
   .shortcutBtn,
   .runValidation {
-    min-height: 40px;
-    padding: 6px 10px;
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 11px;
   }
 }

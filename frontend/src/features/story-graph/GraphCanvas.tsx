@@ -273,31 +273,33 @@ export function GraphCanvas({
 
       {/* ── Flow Canvas ────────────────────────────────────────────── */}
       <div className={styles.flowContainer}>
-        <ReactFlow
-          nodes={flowNodes}
-          edges={flowEdges}
-          nodeTypes={nodeTypes}
-          onNodeClick={handleNodeClick}
-          onNodeDragStop={handleNodeDragStop}
-          onInit={setRfInstance}
-          fitView
-          fitViewOptions={{ padding: 0.15 }}
-          nodesDraggable={true}
-          nodesConnectable={false}
-          elementsSelectable={true}
-          panOnDrag={true}
-          zoomOnScroll={true}
-          minZoom={0.5}
-          maxZoom={1.5}
-          proOptions={{ hideAttribution: true }}
-        >
-          <Background
-            variant={BackgroundVariant.Dots}
-            gap={24}
-            size={1}
-            color="rgba(176, 198, 193, 0.08)"
-          />
-        </ReactFlow>
+        <div className={styles.flowInner}>
+          <ReactFlow
+            nodes={flowNodes}
+            edges={flowEdges}
+            nodeTypes={nodeTypes}
+            onNodeClick={handleNodeClick}
+            onNodeDragStop={handleNodeDragStop}
+            onInit={setRfInstance}
+            fitView
+            fitViewOptions={{ padding: 0.15 }}
+            nodesDraggable={true}
+            nodesConnectable={false}
+            elementsSelectable={true}
+            panOnDrag={true}
+            zoomOnScroll={true}
+            minZoom={0.5}
+            maxZoom={1.5}
+            proOptions={{ hideAttribution: true }}
+          >
+            <Background
+              variant={BackgroundVariant.Dots}
+              gap={24}
+              size={1}
+              color="rgba(176, 198, 193, 0.08)"
+            />
+          </ReactFlow>
+        </div>
       </div>
 
       {/* ── Legend ─────────────────────────────────────────────────── */}
